@@ -1,0 +1,1 @@
+Welcome to the FusionTable-Map-Template wiki!
