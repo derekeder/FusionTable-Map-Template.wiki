@@ -7,7 +7,7 @@ These are common filters that can be added to your map. If you'd like to add a n
 ## <a id='checkboxes'></a>Checkboxes
 Show a list of checkboxes that filter results based on a single column. Useful if you want to display multiple types at the same time.
 
-### index.html
+#### Edit index.html
 The colored boxes next to each label are controlled by the css class assigned to it. The options are:
 * filter-yellow
 * filter-green 
@@ -44,7 +44,7 @@ The colored boxes next to each label are controlled by the css class assigned to
 &lt;/ul&gt;
 </pre>
 
-### source/maps_lib.js
+#### Edit source/maps_lib.js
 The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables supports the 'OR' operator, this is the only way to do additive filters.
 
 NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown.
@@ -61,7 +61,7 @@ whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
 ## <a id='radiobuttons'></a>Radio buttons
 Show a list of radio buttons that filter results based on a single column. Useful if you only want to display one type at a time.
 
-### index.html
+#### Edit index.html
 The colored boxes next to each label are controlled by the css class assigned to it. The options are:
 * filter-yellow
 * filter-green 
@@ -98,7 +98,7 @@ The colored boxes next to each label are controlled by the css class assigned to
 &lt;/ul&gt;
 </pre>
 
-### source/maps_lib.js
+#### Edit source/maps_lib.js
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 <pre>
 var type_column = "'type'";
@@ -111,7 +111,7 @@ if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
 ## <a id='textsearches'></a>Text searches
 Show a text box that allows the user to search for specific keywords and phrases within a column of your Fusion Table
 
-### index.html
+#### Edit index.html
 <pre>
 &lt;h4&gt;
   Recyclables
@@ -119,7 +119,7 @@ Show a text box that allows the user to search for specific keywords and phrases
 &lt;input class='input-block-level' id='text_search' placeholder=&quot;Enter a recycling location&quot; type='text' /&gt;
 </pre>
 
-### source/maps_lib.js
+#### Edit source/maps_lib.js
 <pre>
 var text_search = $("#text_search").val().replace("'", "\\'");;
 if (text_search != '')
