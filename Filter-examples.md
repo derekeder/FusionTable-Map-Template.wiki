@@ -1,3 +1,5 @@
+These are common filters that can be added to your map. If you'd like to add a new one, contact derek.eder+git@gmail.com
+
 ## Checkboxes
 Show a list of checkboxes that filter results based on a single column.
 
@@ -32,10 +34,9 @@ Show a list of checkboxes that filter results based on a single column.
 </pre>
 
 ### source/maps_lib.js
-
-NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown 
-
 The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables supports the 'OR' operator, this is the only way to do additive filters.
+
+NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown.
 <pre>
 var type_column = "'type'";
 
