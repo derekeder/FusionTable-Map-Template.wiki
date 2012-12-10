@@ -1,7 +1,7 @@
 ## Checkbox filters
 
 in index.html
-`
+<pre>
 <h4>
   Recycling services
 </h4>
@@ -28,10 +28,10 @@ in index.html
     </label>
   </li>
 </ul>
-`
+</pre>
 
 source/maps_lib.js
-`
+<pre>
 //NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown 
 var type_column = "'type'";
 
@@ -41,4 +41,4 @@ if ( $("#cbType1").is(':checked')) searchType += "1,";
 if ( $("#cbType2").is(':checked')) searchType += "2,";
 if ( $("#cbType3").is(':checked')) searchType += "3,";
 whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
-`
+</pre>
