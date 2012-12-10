@@ -1,6 +1,6 @@
 These are common filters that can be added to your map. If you'd like to add a new one, contact derek.eder+git@gmail.com
 
-## Checkboxes
+## <a id='checkboxes'></a>Checkboxes
 Show a list of checkboxes that filter results based on a single column.
 
 ### index.html
