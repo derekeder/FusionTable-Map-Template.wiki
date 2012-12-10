@@ -2,6 +2,7 @@ These are common filters that can be added to your map. If you'd like to add a n
 
 * [Checkboxes](#wiki-checkboxes)
 * [Radio buttons](#wiki-radiobuttons)
+* [Text searches](#wiki-textsearches)
 
 ## <a id='checkboxes'></a>Checkboxes
 Show a list of checkboxes that filter results based on a single column. Useful if you want to display multiple types at the same time.
@@ -97,12 +98,30 @@ The colored boxes next to each label are controlled by the css class assigned to
 &lt;/ul&gt;
 </pre>
 
-NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 ### source/maps_lib.js
+NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 <pre>
 var type_column = "'type'";
 
 if ( $("#rbType1").is(':checked')) whereClause += " AND " + type_column + "=1";
 if ( $("#rbType2").is(':checked')) whereClause += " AND " + type_column + "=2";
 if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
+</pre>
+
+## <a id='textsearches'></a>Text searches
+Show a text box that allows the user to search for specific keywords and phrases within a column of your Fusion Table
+
+### index.html
+<pre>
+&lt;h4&gt;
+  Recyclables
+&lt;/h4&gt;
+&lt;input class='input-block-level' id='text_search' placeholder=&quot;Enter a recycling location&quot; type='text' /&gt;
+</pre>
+
+### source/maps_lib.js
+<pre>
+var text_search = $("#text_search").val().replace("'", "\\'");;
+if (text_search != '')
+  whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
 </pre>
