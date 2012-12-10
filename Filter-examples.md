@@ -10,6 +10,7 @@ The colored boxes next to each label are controlled by the css class assigned to
 * filter-blue
 * filter-purple
 * filter-red
+
 <pre>
 &lt;h4&gt;
   Recycling services
