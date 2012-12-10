@@ -21,36 +21,36 @@ MapsLib.getList(whereClause);
 Add these functions below the displaySearchCount function.
 <pre>
 getList: function(whereClause) {
-  var selectColumns = "name, address, hours, recyclables ";
-  MapsLib.query(selectColumns, whereClause, "MapsLib.displayList");
+  var selectColumns = &quot;name, address, hours, recyclables &quot;;
+  MapsLib.query(selectColumns, whereClause, &quot;MapsLib.displayList&quot;);
 },
 
 displayList: function(json) {
   MapsLib.handleError(json);
-  var data = json["rows"];
-  var template = "";
+  var data = json[&quot;rows&quot;];
+  var template = &quot;&quot;;
 
-  var results = $("#results_list");
+  var results = $(&quot;#results_list&quot;);
   results.hide().empty(); //hide the existing list and empty it out first
 
   if (data == null) {
     //clear results list
-    results.append("<li><span class='lead'>No results found</span></li>");
+    results.append(&quot;&lt;li&gt;&lt;span class='lead'&gt;No results found&lt;/span&gt;&lt;/li&gt;&quot;);
   }
   else {
     for (var row in data) {
-      template = "\
-        <div class='row-fluid item-list'>\
-          <div class='span12'>\
-            <strong>" + data[row][0] + "</strong>\
-            <br />\
-            " + data[row][1] + "\
-            <br />\
-            " + data[row][2] + "\
-            <br />\
-            " + data[row][3] + "\
-          </div>\
-        </div>"
+      template = &quot;\
+        &lt;div class='row-fluid item-list'&gt;\
+          &lt;div class='span12'&gt;\
+            &lt;strong&gt;&quot; + data[row][0] + &quot;&lt;/strong&gt;\
+            &lt;br /&gt;\
+            &quot; + data[row][1] + &quot;\
+            &lt;br /&gt;\
+            &quot; + data[row][2] + &quot;\
+            &lt;br /&gt;\
+            &quot; + data[row][3] + &quot;\
+          &lt;/div&gt;\
+        &lt;/div&gt;&quot;
       results.append(template);
     }
   }
