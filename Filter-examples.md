@@ -1,7 +1,7 @@
 These are common filters that can be added to your map. If you'd like to add a new one, contact derek.eder+git@gmail.com
 
 ## <a id='checkboxes'></a>Checkboxes
-Show a list of checkboxes that filter results based on a single column.
+Show a list of checkboxes that filter results based on a single column. Useful if you want to display multiple types at the same time.
 
 ### index.html
 The colored boxes next to each label are controlled by the css class assigned to it. The options are:
@@ -52,4 +52,53 @@ if ( $("#cbType1").is(':checked')) searchType += "1,";
 if ( $("#cbType2").is(':checked')) searchType += "2,";
 if ( $("#cbType3").is(':checked')) searchType += "3,";
 whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
+</pre>
+
+## <a id='radiobuttons'></a>Radio buttons
+Show a list of radio buttons that filter results based on a single column. Useful if you only want to display one type at a time.
+
+### index.html
+The colored boxes next to each label are controlled by the css class assigned to it. The options are:
+* filter-yellow
+* filter-green 
+* filter-blue
+* filter-purple
+* filter-red
+
+<pre>
+&lt;h4&gt;
+  Recycling services
+&lt;/h4&gt;
+&lt;ul class='inputs-list unstyled'&gt;
+  &lt;li&gt;
+    &lt;label class='radio inline'&gt;
+      &lt;input type='radio' name='types' id='rbType1' checked /&gt;
+      &lt;span class='filter-box filter-blue'&gt;&lt;/span&gt;
+      City drop-off location
+    &lt;/label&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;label class='radio inline'&gt;
+      &lt;input type='radio' name='types' id='rbType2' /&gt;
+      &lt;span class='filter-box filter-green'&gt;&lt;/span&gt;
+      Private business
+    &lt;/label&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;label class='radio inline'&gt;
+      &lt;input type='radio' name='types' id='rbType3' /&gt;
+      &lt;span class='filter-box filter-red'&gt;&lt;/span&gt;
+      Hazardous materials
+    &lt;/label&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</pre>
+
+NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
+### source/maps_lib.js
+var type_column = "'type'";
+
+if ( $("#rbType1").is(':checked')) whereClause += " AND " + type_column + "=1";
+if ( $("#rbType2").is(':checked')) whereClause += " AND " + type_column + "=2";
+if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
 </pre>
