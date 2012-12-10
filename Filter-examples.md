@@ -1,6 +1,7 @@
-## Checkbox filters
+## Checkboxes
+Show a list of checkboxes that filter results based on a single column.
 
-in index.html
+### index.html
 <pre>
 &lt;h4&gt;
   Recycling services
@@ -30,12 +31,14 @@ in index.html
 &lt;/ul&gt;
 </pre>
 
-source/maps_lib.js
+### source/maps_lib.js
+
+NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown 
+
+The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables supports the 'OR' operator, this is the only way to do additive filters.
 <pre>
-//NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown 
 var type_column = "'type'";
 
-//best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). then we can use the 'IN' operator and return all that are selected
 var searchType = type_column + " IN (-1,";
 if ( $("#cbType1").is(':checked')) searchType += "1,";
 if ( $("#cbType2").is(':checked')) searchType += "2,";
