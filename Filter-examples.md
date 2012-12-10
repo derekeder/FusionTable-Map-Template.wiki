@@ -15,6 +15,7 @@ The colored boxes next to each label are controlled by the css class assigned to
 * filter-purple
 * filter-red
 
+Add the following block of HTML to the left sidebar. Make sure to customize your titles, labels and colors.
 <pre>
 &lt;h4&gt;
   Recycling services
@@ -45,6 +46,8 @@ The colored boxes next to each label are controlled by the css class assigned to
 </pre>
 
 #### Edit source/maps_lib.js
+Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+
 The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables supports the 'OR' operator, this is the only way to do additive filters.
 
 NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown.
@@ -69,6 +72,7 @@ The colored boxes next to each label are controlled by the css class assigned to
 * filter-purple
 * filter-red
 
+Add the following block of HTML to the left sidebar. Make sure to customize your titles, labels and colors.
 <pre>
 &lt;h4&gt;
   Recycling services
@@ -99,6 +103,8 @@ The colored boxes next to each label are controlled by the css class assigned to
 </pre>
 
 #### Edit source/maps_lib.js
+Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 <pre>
 var type_column = "'type'";
@@ -112,6 +118,8 @@ if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
 Show a text box that allows the user to search for specific keywords and phrases within a column of your Fusion Table
 
 #### Edit index.html
+
+Add the following block of HTML to the left sidebar. Make sure to customize your titles and labels.
 <pre>
 &lt;h4&gt;
   Recyclables
@@ -120,6 +128,8 @@ Show a text box that allows the user to search for specific keywords and phrases
 </pre>
 
 #### Edit source/maps_lib.js
+Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+
 <pre>
 var text_search = $("#text_search").val().replace("'", "\\'");;
 if (text_search != '')
