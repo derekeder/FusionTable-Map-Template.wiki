@@ -1,5 +1,8 @@
 These are common filters that can be added to your map. If you'd like to add a new one, contact derek.eder+git@gmail.com
 
+* [Checkboxes](#wiki-checkboxes)
+* [Radio buttons](#wiki-radiobuttons)
+
 ## <a id='checkboxes'></a>Checkboxes
 Show a list of checkboxes that filter results based on a single column. Useful if you want to display multiple types at the same time.
 
@@ -96,6 +99,7 @@ The colored boxes next to each label are controlled by the css class assigned to
 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 ### source/maps_lib.js
+<pre>
 var type_column = "'type'";
 
 if ( $("#rbType1").is(':checked')) whereClause += " AND " + type_column + "=1";
