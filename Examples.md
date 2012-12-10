@@ -2,32 +2,32 @@
 
 in index.html
 <pre>
-<h4>
+&lt;h4&gt;
   Recycling services
-</h4>
-<ul class='inputs-list unstyled'>
-  <li>
-    <label class='checkbox inline'>
-      <input type='checkbox' id='cbType1' />
-      <span class='filter-box filter-blue'></span>
+&lt;/h4&gt;
+&lt;ul class='inputs-list unstyled'&gt;
+  &lt;li&gt;
+    &lt;label class='checkbox inline'&gt;
+      &lt;input type='checkbox' id='cbType1' /&gt;
+      &lt;span class='filter-box filter-blue'&gt;&lt;/span&gt;
       City drop-off location
-    </label>
-  </li>
-  <li>
-    <label class='checkbox inline'>
-      <input type='checkbox' id='cbType2' />
-      <span class='filter-box filter-green'></span>
+    &lt;/label&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;label class='checkbox inline'&gt;
+      &lt;input type='checkbox' id='cbType2' /&gt;
+      &lt;span class='filter-box filter-green'&gt;&lt;/span&gt;
       Private business
-    </label>
-  </li>
-  <li>
-    <label class='checkbox inline'>
-      <input type='checkbox' id='cbType3' />
-      <span class='filter-box filter-red'></span>
+    &lt;/label&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;label class='checkbox inline'&gt;
+      &lt;input type='checkbox' id='cbType3' /&gt;
+      &lt;span class='filter-box filter-red'&gt;&lt;/span&gt;
       Hazardous materials
-    </label>
-  </li>
-</ul>
+    &lt;/label&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
 </pre>
 
 source/maps_lib.js
