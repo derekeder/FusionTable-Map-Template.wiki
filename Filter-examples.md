@@ -4,6 +4,12 @@ These are common filters that can be added to your map. If you'd like to add a n
 Show a list of checkboxes that filter results based on a single column.
 
 ### index.html
+The colored boxes next to each label are controlled by the css class assigned to it. The options are:
+* filter-yellow
+* filter-green 
+* filter-blue
+* filter-purple
+* filter-red
 <pre>
 &lt;h4&gt;
   Recycling services
