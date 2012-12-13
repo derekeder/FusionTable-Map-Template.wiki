@@ -114,6 +114,14 @@ if ( $("#rbType2").is(':checked')) whereClause += " AND " + type_column + "=2";
 if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
 </pre>
 
+To set default values for your radio buttons, add something like the following to the __initialize__ function.
+
+<pre>
+$("#rbType1").attr("checked", "checked");
+</pre>
+
+This will select rbType1 every time the reset button is clicked.
+
 ## <a id='textsearches'></a>Text searches
 Show a text box that allows the user to search for specific keywords and phrases within a column of your Fusion Table
 
@@ -135,3 +143,11 @@ var text_search = $("#text_search").val().replace("'", "\\'");;
 if (text_search != '')
   whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
 </pre>
+
+To set default values for your text boxes, add something like the following to the __initialize__ function.
+
+<pre>
+$("#text_search").val("");
+</pre>
+
+This will select rbType1 every time the reset button is clicked.
