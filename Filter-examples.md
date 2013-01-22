@@ -62,7 +62,7 @@ whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
 </pre>
 
 #### Filtering with string values
-Mike Link came up with an alternative filtering string values in your Fusion Table instead of numbers. Thanks Mike!
+Here's an alternative for filtering string values in your Fusion Table instead of numbers:
 <pre>
 var type_column = "'type'";
 var tempWhereClause = [];
