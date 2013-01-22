@@ -50,10 +50,10 @@ Add this block of code to the __doSearch__ function (line 74). Make sure to upda
 
 The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables supports the 'OR' operator, this is the only way to do additive filters.
 
+### Filtering with numeric values
 NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown.
 <pre>
 var type_column = "'type'";
-
 var searchType = type_column + " IN (-1,";
 if ( $("#cbType1").is(':checked')) searchType += "1,";
 if ( $("#cbType2").is(':checked')) searchType += "2,";
@@ -61,7 +61,7 @@ if ( $("#cbType3").is(':checked')) searchType += "3,";
 whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
 </pre>
 
-### Checkbox filters with string values
+### Filtering with string values
 Mike Link came up with an alternative filtering string values in your Fusion Table instead of numbers. Thanks Mike!
 <pre>
 var type_column = "'type'";
