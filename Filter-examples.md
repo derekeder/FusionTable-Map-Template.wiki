@@ -61,6 +61,18 @@ if ( $("#cbType3").is(':checked')) searchType += "3,";
 whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
 </pre>
 
+### Checkbox filters with string values
+Mike Link came up with an alternative filtering string values in your Fusion Table instead of numbers. Thanks Mike!
+<pre>
+var type_column = "'type'";
+var tempWhereClause = [];
+if ( $("#cbType1").is(':checked')) tempWhereClause.push("Healthcare");
+if ( $("#cbType2").is(':checked')) tempWhereClause.push("Property");
+if ( $("#cbType3").is(':checked')) tempWhereClause.push("Public");
+if ( $("#cbType4").is(':checked')) tempWhereClause.push("Other");
+whereClause += " AND " + type_column + " IN ('" + tempWhereClause.join('\',\'') + "')";
+</pre>
+
 ## <a id='radiobuttons'></a>Radio buttons
 Show a list of radio buttons that filter results based on a single column. Useful if you only want to display one type at a time.
 
