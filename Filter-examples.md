@@ -16,34 +16,34 @@ The colored boxes next to each label are controlled by the css class assigned to
 * filter-red
 
 Add the following block of HTML to the left sidebar. Make sure to customize your titles, labels and colors.
-<pre>
-&lt;h4&gt;
+```html
+<h4>
   Recycling services
-&lt;/h4&gt;
-&lt;ul class='inputs-list unstyled'&gt;
-  &lt;li&gt;
-    &lt;label class='checkbox inline'&gt;
-      &lt;input type='checkbox' id='cbType1' /&gt;
-      &lt;span class='filter-box filter-blue'&gt;&lt;/span&gt;
+</h4>
+<ul class='inputs-list unstyled'>
+  <li>
+    <label class='checkbox inline'>
+      <input type='checkbox' id='cbType1' />
+      <span class='filter-box filter-blue'></span>
       City drop-off location
-    &lt;/label&gt;
-  &lt;/li&gt;
-  &lt;li&gt;
-    &lt;label class='checkbox inline'&gt;
-      &lt;input type='checkbox' id='cbType2' /&gt;
-      &lt;span class='filter-box filter-green'&gt;&lt;/span&gt;
+    </label>
+  </li>
+  <li>
+    <label class='checkbox inline'>
+      <input type='checkbox' id='cbType2' />
+      <span class='filter-box filter-green'></span>
       Private business
-    &lt;/label&gt;
-  &lt;/li&gt;
-  &lt;li&gt;
-    &lt;label class='checkbox inline'&gt;
-      &lt;input type='checkbox' id='cbType3' /&gt;
-      &lt;span class='filter-box filter-red'&gt;&lt;/span&gt;
+    </label>
+  </li>
+  <li>
+    <label class='checkbox inline'>
+      <input type='checkbox' id='cbType3' />
+      <span class='filter-box filter-red'></span>
       Hazardous materials
-    &lt;/label&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-</pre>
+    </label>
+  </li>
+</ul>
+```
 
 #### Edit source/maps_lib.js
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
@@ -52,18 +52,18 @@ The best way to filter results by a type is to create a 'type' column and assign
 
 #### Filtering with numeric values
 NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown.
-<pre>
+```javascript
 var type_column = "'type'";
 var searchType = type_column + " IN (-1,";
 if ( $("#cbType1").is(':checked')) searchType += "1,";
 if ( $("#cbType2").is(':checked')) searchType += "2,";
 if ( $("#cbType3").is(':checked')) searchType += "3,";
 whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
-</pre>
+```
 
 #### Filtering with string values
 Here's an alternative for filtering string values in your Fusion Table instead of numbers:
-<pre>
+```javascript
 var type_column = "'type'";
 var tempWhereClause = [];
 if ( $("#cbType1").is(':checked')) tempWhereClause.push("Healthcare");
@@ -71,7 +71,7 @@ if ( $("#cbType2").is(':checked')) tempWhereClause.push("Property");
 if ( $("#cbType3").is(':checked')) tempWhereClause.push("Public");
 if ( $("#cbType4").is(':checked')) tempWhereClause.push("Other");
 whereClause += " AND " + type_column + " IN ('" + tempWhereClause.join('\',\'') + "')";
-</pre>
+```
 
 ## <a id='radiobuttons'></a>Radio buttons
 Show a list of radio buttons that filter results based on a single column. Useful if you only want to display one type at a time.
@@ -85,52 +85,52 @@ The colored boxes next to each label are controlled by the css class assigned to
 * filter-red
 
 Add the following block of HTML to the left sidebar. Make sure to customize your titles, labels and colors.
-<pre>
-&lt;h4&gt;
+```
+<h4>
   Recycling services
-&lt;/h4&gt;
-&lt;ul class='inputs-list unstyled'&gt;
-  &lt;li&gt;
-    &lt;label class='radio inline'&gt;
-      &lt;input type='radio' name='types' id='rbType1' checked /&gt;
-      &lt;span class='filter-box filter-blue'&gt;&lt;/span&gt;
+</h4>
+<ul class='inputs-list unstyled'>
+  <li>
+    <label class='radio inline'>
+      <input type='radio' name='types' id='rbType1' checked />
+      <span class='filter-box filter-blue'></span>
       City drop-off location
-    &lt;/label&gt;
-  &lt;/li&gt;
-  &lt;li&gt;
-    &lt;label class='radio inline'&gt;
-      &lt;input type='radio' name='types' id='rbType2' /&gt;
-      &lt;span class='filter-box filter-green'&gt;&lt;/span&gt;
+    </label>
+  </li>
+  <li>
+    <label class='radio inline'>
+      <input type='radio' name='types' id='rbType2' />
+      <span class='filter-box filter-green'></span>
       Private business
-    &lt;/label&gt;
-  &lt;/li&gt;
-  &lt;li&gt;
-    &lt;label class='radio inline'&gt;
-      &lt;input type='radio' name='types' id='rbType3' /&gt;
-      &lt;span class='filter-box filter-red'&gt;&lt;/span&gt;
+    </label>
+  </li>
+  <li>
+    <label class='radio inline'>
+      <input type='radio' name='types' id='rbType3' />
+      <span class='filter-box filter-red'></span>
       Hazardous materials
-    &lt;/label&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-</pre>
+    </label>
+  </li>
+</ul>
+```
 
 #### Edit source/maps_lib.js
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
-<pre>
+```javascript
 var type_column = "'type'";
 
 if ( $("#rbType1").is(':checked')) whereClause += " AND " + type_column + "=1";
 if ( $("#rbType2").is(':checked')) whereClause += " AND " + type_column + "=2";
 if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
-</pre>
+```
 
 To set default values for your radio buttons, add something like the following to the __initialize__ function.
 
-<pre>
+```javascript
 $("#rbType1").attr("checked", "checked");
-</pre>
+```
 
 This will select rbType1 every time the reset button is clicked.
 
@@ -140,26 +140,26 @@ Show a text box that allows the user to search for specific keywords and phrases
 #### Edit index.html
 
 Add the following block of HTML to the left sidebar. Make sure to customize your titles and labels.
-<pre>
-&lt;h4&gt;
+```html
+<h4>
   Recyclables
-&lt;/h4&gt;
-&lt;input class='input-block-level' id='text_search' placeholder=&quot;Enter a recycling location&quot; type='text' /&gt;
-</pre>
+</h4>
+<input class='input-block-level' id='text_search' placeholder="Enter a recycling location" type='text' />
+```
 
 #### Edit source/maps_lib.js
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
 
-<pre>
+```javascript
 var text_search = $("#text_search").val().replace("'", "\\'");;
 if (text_search != '')
   whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
-</pre>
+```
 
 To set default values for your text boxes, add something like the following to the __initialize__ function.
 
-<pre>
+```javascript
 $("#text_search").val("");
-</pre>
+```
 
 This will select rbType1 every time the reset button is clicked.
