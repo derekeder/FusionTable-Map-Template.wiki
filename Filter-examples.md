@@ -147,7 +147,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
   Recycling services
 </h4>
 <label>
-<select class='input-block-level' id='select_type'>
+<select id='select_type'>
   <option value=''>Any location type</option>
   <option value='1'>City drop-off location</option>
   <option value='2'>Private business</option>
