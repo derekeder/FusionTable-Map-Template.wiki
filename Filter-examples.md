@@ -2,6 +2,7 @@ These are common filters that can be added to your map. If you'd like to add a n
 
 * [Checkboxes](#wiki-checkboxes)
 * [Radio buttons](#wiki-radiobuttons)
+* [Drop down lists](#wiki-drop-down-lists)
 * [Text searches](#wiki-textsearches)
 
 ## <a id='checkboxes'></a>Checkboxes
@@ -133,6 +134,35 @@ $("#rbType1").attr("checked", "checked");
 ```
 
 This will select rbType1 every time the reset button is clicked.
+
+
+## <a id='drop-down-lists'></a>Drop down lists
+Show a drop down list that filters results based on a single column. Useful if you only want to display one type at a time.
+
+#### Edit index.html
+Add the following block of HTML to the left sidebar. Make sure to customize your titles, labels and colors.
+
+```html
+<h4>
+  Recycling services
+</h4>
+<label>
+<select class='input-block-level' id='select_type'>
+  <option value=''>Any location type</option>
+  <option value='1'>City drop-off location</option>
+  <option value='2'>Private business</option>
+  <option value='3'>Hazardous materials</option>
+</select>
+```
+
+#### Edit source/maps_lib.js
+Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+
+NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
+```javascript
+if ( $("#select_type").val() != "") {
+      whereClause += " AND 'type' = '" + $("#select_type").val() + "'";
+```
 
 ## <a id='textsearches'></a>Text searches
 Show a text box that allows the user to search for specific keywords and phrases within a column of your Fusion Table
