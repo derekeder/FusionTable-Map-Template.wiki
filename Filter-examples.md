@@ -211,7 +211,7 @@ Add this script tag below the `jquery.js` definition tag
 ```html
 ...
 <script type="text/javascript" src="source/jquery.js"></script>
-<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
 ...
 ```
 
