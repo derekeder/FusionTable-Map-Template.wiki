@@ -4,6 +4,7 @@ These are common filters that can be added to your map. If you'd like to add a n
 * [Radio buttons](#wiki-radiobuttons)
 * [Drop down lists](#wiki-drop-down-lists)
 * [Text searches](#wiki-textsearches)
+* [Sliders](#wiki-sliders)
 
 ## <a id='checkboxes'></a>Checkboxes
 Show a list of checkboxes that filter results based on a single column. Useful if you want to display multiple types at the same time.
@@ -181,7 +182,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
 
 ```javascript
-var text_search = $("#text_search").val().replace("'", "\\'");;
+var text_search = $("#text_search").val().replace("'", "\\'");
 if (text_search != '')
   whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
 ```
@@ -193,3 +194,66 @@ $("#text_search").val("");
 ```
 
 This will select rbType1 every time the reset button is clicked.
+
+## <a id='sliders'></a>Sliders
+Show a simple slider to increment through a column in your Fusion Table. Examples may include ages, years, etc.
+
+#### Edit index.html
+
+Add this stylesheet tag to your `<head>` section
+
+```html
+<link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css"/>
+```
+
+Add this script tag below the `jquery.js` definition tag
+
+```html
+...
+<script type="text/javascript" src="source/jquery.js"></script>
+<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
+...
+```
+
+Add the following block of HTML to the left sidebar. Make sure to customize your titles and labels.
+```html
+<h4>
+  Age
+  <small>
+    <span id='age-selected-start'>15</span>
+    -
+    <span id='age-selected-end'>90</span>
+  </small>
+</h4>
+<div id='age-slider'></div>
+<span class='pull-left'>15</span>
+<span class='pull-right'>90</span>
+```
+
+Initialize the slider in the `$(function()` section near the bottom
+
+```javascript
+$("#age-slider").slider({
+    orientation: "horizontal",
+    range: true,
+    min: 15,
+    max: 90,
+    values: [15, 90],
+    step: 5,
+    slide: function (event, ui) {
+        $("#age-selected-start").html(ui.values[0]);
+        $("#age-selected-end").html(ui.values[1]);
+    },
+    stop: function(event, ui) {
+      MapsLib.doSearch();
+    }
+});
+```
+
+#### Edit source/maps_lib.js
+Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+
+```javascript
+whereClause += " AND 'age' >= '" + $("#age-selected-start").html() + "'";
+whereClause += " AND 'age' <= '" + $("#age-selected-end").html() + "'";
+```
