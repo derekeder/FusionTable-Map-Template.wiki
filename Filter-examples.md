@@ -5,6 +5,7 @@ These are common filters that can be added to your map. If you'd like to add a n
 * [Drop down lists](#wiki-drop-down-lists)
 * [Text searches](#wiki-textsearches)
 * [Sliders](#wiki-sliders)
+* [Date sliders](#wiki-date-sliders)
 
 ## <a id='checkboxes'></a>Checkboxes
 Show a list of checkboxes that filter results based on a single column. Useful if you want to display multiple types at the same time.
@@ -200,13 +201,13 @@ Show a simple slider to increment through a column in your Fusion Table. Example
 
 #### Edit index.html
 
-Add this stylesheet tag to your `<head>` section
+Add the jquery-ui stylesheet tag to your `<head>` section
 
 ```html
 <link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css"/>
 ```
 
-Add this script tag below the `jquery.js` definition tag
+Add the jquery-ui script tag below the `jquery.js` definition tag
 
 ```html
 ...
@@ -256,4 +257,101 @@ Add this block of code to the __doSearch__ function (line 74). Make sure to upda
 ```javascript
 whereClause += " AND 'age' >= '" + $("#age-selected-start").html() + "'";
 whereClause += " AND 'age' <= '" + $("#age-selected-end").html() + "'";
+```
+
+## <a id='date-sliders'></a>Date sliders
+Show a date slider to increment through a date in your Fusion Table.
+
+#### Edit index.html
+
+Add the jquery-ui stylesheet tag to your `<head>` section
+
+```html
+<link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css"/>
+```
+
+Add the jquery-ui and [moment.js](http://momentjs.com/) ([download here](https://raw.github.com/timrwood/moment/2.0.0/min/moment.min.js)) script tags below the `jquery.js` definition tag
+
+```html
+...
+<script type="text/javascript" src="source/jquery.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
+<script src="source/moment.min.js"></script>
+...
+```
+
+Add the following block of HTML to the left sidebar. Make sure to customize your titles and labels.
+```html
+<h4>
+    Date
+    <span class='mute' id="startDate"></span> - <span class='mute' id="endDate"></span>
+</h4>
+<div id="date-range"></div>
+<p class='pull-left' id='minDate'></p>
+<p class='pull-right' id='maxDate'></p>
+```
+
+#### Edit source/maps_lib.js
+Add these date slider functions to the bottom of the script.
+
+```javascript
+initializeDateSlider: function(minDate, maxDate, startDate, endDate, stepType, step) {
+    var interval = MapsLib.sliderInterval(stepType);
+
+    $('#minDate').html(minDate.format('MMM YYYY'));
+    $('#maxDate').html(maxDate.format('MMM YYYY'));
+    
+    $('#startDate').html(startDate.format('L'));
+    $('#endDate').html(endDate.format('L'));
+    
+    $('#date-range').slider({
+      range: true,
+      step: step,
+      values: [ Math.floor((startDate.valueOf() - minDate.valueOf()) / interval), Math.floor((maxDate.valueOf() - minDate.valueOf()) / interval) ],
+        max: Math.floor((maxDate.valueOf() - minDate.valueOf()) / interval),
+        slide: function(event, ui) {
+            $('#startDate').html(minDate.clone().add(stepType, ui.values[0]).format('L'));
+            $('#endDate').html(minDate.clone().add(stepType, ui.values[1]).format('L'));
+        },
+        stop: function(event, ui) {
+          MapsLib.doSearch();
+        }
+    });
+  }
+
+```
+
+To help with handling different date intervals, I created a helper function. It supports years, quarters, months, weeks, days, and hours.
+
+```javascript
+  sliderInterval: function(interval) {
+    if (interval == "years")
+      return 365 * 24 * 3600 * 1000;
+    if (interval == "quarters")
+      return 3 * 30.4 * 24 * 3600 * 1000;
+    if (interval == "months") //this is very hacky. months have different day counts, so our point interval is the average - 30.4
+      return 30.4 * 24 * 3600 * 1000;
+    if (interval == "weeks")
+      return 7 * 24 * 3600 * 1000;
+    if (interval == "days")
+      return 24 * 3600 * 1000;
+    if (interval == "hours")
+      return 3600 * 1000;
+    else
+      return 1;
+  }
+```
+
+Add/modify these lines to your __initialize()__ function
+
+```javascript
+    //ranges for our slider
+    var minDate = moment("Jan 1 2010"); // Jan 1st 2010
+    var maxDate = moment(); //now
+
+    //starting values
+    var startDate = moment().subtract('months', 3); //past 3 months
+    var endDate = moment(); //now
+
+    MapsLib.initializeDateSlider(minDate, maxDate, startDate, endDate, "days", 7);
 ```
