@@ -260,7 +260,7 @@ whereClause += " AND 'age' <= '" + $("#age-selected-end").html() + "'";
 ```
 
 ## <a id='date-sliders'></a>Date sliders
-Show a date slider to increment through a date in your Fusion Table.
+Show a date slider to increment through a date in your Fusion Table. Take a look at the [Vacant Building Finder](http://chicagobuildings.org/) to see a working example ([source](https://github.com/open-city/vacant-building-finder))
 
 #### Edit index.html
 
