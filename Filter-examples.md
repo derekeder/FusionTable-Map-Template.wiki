@@ -199,6 +199,8 @@ This will select rbType1 every time the reset button is clicked.
 ## <a id='sliders'></a>Sliders
 Show a simple slider to increment through a column in your Fusion Table. Examples may include ages, years, etc.
 
+__Note:__ This is a bit more advanced than the examples above. 
+
 #### Edit index.html
 
 Add the jquery-ui stylesheet tag to your `<head>` section
@@ -231,7 +233,8 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 <span class='pull-right'>90</span>
 ```
 
-Initialize the slider in the `$(function()` section near the bottom
+#### Edit source/maps_lib.js
+Add this block of code to the __initialize__ function
 
 ```javascript
 $("#age-slider").slider({
@@ -251,7 +254,6 @@ $("#age-slider").slider({
 });
 ```
 
-#### Edit source/maps_lib.js
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
 
 ```javascript
@@ -284,7 +286,11 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```html
 <h4>
     Date
-    <span class='mute' id="startDate"></span> - <span class='mute' id="endDate"></span>
+    <small>
+    <span id="startDate"></span>
+    - 
+    <span id="endDate"></span>
+    </small>
 </h4>
 <div id="date-range"></div>
 <p class='pull-left' id='minDate'></p>
@@ -292,10 +298,12 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit source/maps_lib.js
-Add these date slider functions to the bottom of the script.
+Add these two date slider functions to maps_lib.js. To help with handling different date intervals, I created a helper function. It supports years, quarters, months, weeks, days, and hours.
+
+Follow the existing pattern for other functions, and be careful to append a comma to the end of the function, unless it's the last one.
 
 ```javascript
-initializeDateSlider: function(minDate, maxDate, startDate, endDate, stepType, step) {
+    initializeDateSlider: function(minDate, maxDate, startDate, endDate, stepType, step) {
     var interval = MapsLib.sliderInterval(stepType);
 
     $('#minDate').html(minDate.format('MMM YYYY'));
@@ -317,13 +325,8 @@ initializeDateSlider: function(minDate, maxDate, startDate, endDate, stepType, s
           MapsLib.doSearch();
         }
     });
-  }
+  },
 
-```
-
-To help with handling different date intervals, I created a helper function. It supports years, quarters, months, weeks, days, and hours.
-
-```javascript
   sliderInterval: function(interval) {
     if (interval == "years")
       return 365 * 24 * 3600 * 1000;
@@ -354,4 +357,11 @@ Add/modify these lines to your __initialize()__ function
     var endDate = moment(); //now
 
     MapsLib.initializeDateSlider(minDate, maxDate, startDate, endDate, "days", 7);
+```
+
+Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+
+```javascript
+whereClause += " AND 'Date' >= '" + $('#startDate').html() + "'";
+whereClause += " AND 'Date' <= '" + $('#endDate').html() + "'";
 ```
