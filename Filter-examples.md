@@ -73,7 +73,7 @@ if ( $("#cbType1").is(':checked')) tempWhereClause.push("Healthcare");
 if ( $("#cbType2").is(':checked')) tempWhereClause.push("Property");
 if ( $("#cbType3").is(':checked')) tempWhereClause.push("Public");
 if ( $("#cbType4").is(':checked')) tempWhereClause.push("Other");
-whereClause += " AND " + type_column + " IN ('" + tempWhereClause.join('\',\'') + "')";
+whereClause += " AND " + type_column + " IN ('" + tempWhereClause.join("','") + "')";
 ```
 
 ## <a id='radiobuttons'></a>Radio buttons
