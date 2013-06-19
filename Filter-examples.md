@@ -162,7 +162,7 @@ Add this block of code to the __doSearch__ function (line 74). Make sure to upda
 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 ```javascript
-if ( $("#select_type").val() != "") {
+if ( $("#select_type").val() != "")
       whereClause += " AND 'type' = '" + $("#select_type").val() + "'";
 ```
 
