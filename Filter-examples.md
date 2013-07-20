@@ -49,7 +49,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit source/maps_lib.js
-Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+Add this block of code to the __doSearch__ function (line 90). Make sure to update the column name appropriately. 
 
 The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables supports the 'OR' operator, this is the only way to do additive filters.
 
