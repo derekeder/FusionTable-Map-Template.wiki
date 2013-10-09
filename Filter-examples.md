@@ -132,7 +132,7 @@ if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
 To set default values for your radio buttons, add something like the following to the __initialize__ function.
 
 ```javascript
-$("#rbType1").attr("checked", "checked");
+$("#rbType1").props("checked", "checked");
 ```
 
 This will select rbType1 every time the reset button is clicked.
