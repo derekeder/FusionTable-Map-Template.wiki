@@ -309,8 +309,8 @@ Follow the existing pattern for other functions, and be careful to append a comm
     $('#minDate').html(minDate.format('MMM YYYY'));
     $('#maxDate').html(maxDate.format('MMM YYYY'));
     
-    $('#startDate').html(startDate.format('L'));
-    $('#endDate').html(endDate.format('L'));
+    $('#startDate').html(startDate.format('YYYY/MM/DD'));
+    $('#endDate').html(endDate.format('YYYY/MM/DD'));
     
     $('#date-range').slider({
       range: true,
