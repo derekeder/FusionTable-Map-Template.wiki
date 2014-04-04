@@ -13,7 +13,7 @@ Add this to your left sidebar area.
 &lt;/div&gt;
 </pre>
 
-#### Edit source/maps_lib.js
+#### Edit js/maps_lib.js
 
 Add this line to the end of the __submitSearch__ function.
 <pre>
