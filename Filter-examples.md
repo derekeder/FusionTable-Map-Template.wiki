@@ -48,7 +48,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 </ul>
 ```
 
-#### Edit source/maps_lib.js
+#### Edit js/maps_lib.js
 Add this block of code to the __doSearch__ function (line 90). Make sure to update the column name appropriately. 
 
 The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables supports the 'OR' operator, this is the only way to do additive filters.
@@ -117,7 +117,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 </ul>
 ```
 
-#### Edit source/maps_lib.js
+#### Edit js/maps_lib.js
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
@@ -157,7 +157,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 </select>
 ```
 
-#### Edit source/maps_lib.js
+#### Edit js/maps_lib.js
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
@@ -179,7 +179,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 <input class='input-block-level' id='text_search' placeholder="Enter a recycling location" type='text' />
 ```
 
-#### Edit source/maps_lib.js
+#### Edit js/maps_lib.js
 Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
 
 ```javascript
@@ -213,7 +213,7 @@ Add the jquery-ui script tag below the `jquery.js` definition tag
 
 ```html
 ...
-<script type="text/javascript" src="source/jquery.js"></script>
+<script type="text/javascript" src="js/jquery.js"></script>
 <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
 ...
 ```
@@ -233,7 +233,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 <span class='pull-right'>90</span>
 ```
 
-#### Edit source/maps_lib.js
+#### Edit js/maps_lib.js
 Add this block of code to the __initialize__ function
 
 ```javascript
@@ -276,9 +276,9 @@ Add the jquery-ui and [moment.js](http://momentjs.com/) ([download here](https:/
 
 ```html
 ...
-<script type="text/javascript" src="source/jquery.js"></script>
+<script type="text/javascript" src="js/jquery.js"></script>
 <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
-<script src="source/moment.min.js"></script>
+<script src="js/moment.min.js"></script>
 ...
 ```
 
@@ -297,7 +297,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 <p class='pull-right' id='maxDate'></p>
 ```
 
-#### Edit source/maps_lib.js
+#### Edit js/maps_lib.js
 Add these two date slider functions to maps_lib.js. To help with handling different date intervals, I created a helper function. It supports years, quarters, months, weeks, days, and hours.
 
 Follow the existing pattern for other functions, and be careful to append a comma to the end of the function, unless it's the last one.
