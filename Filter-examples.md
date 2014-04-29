@@ -206,7 +206,7 @@ __Note:__ This is a bit more advanced than the examples above.
 Add the jquery-ui stylesheet tag to your `<head>` section
 
 ```html
-<link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css"/>
+<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/themes/smoothness/jquery-ui.min.css"/>
 ```
 
 Add the jquery-ui script tag below the `jquery.js` definition tag
@@ -214,7 +214,7 @@ Add the jquery-ui script tag below the `jquery.js` definition tag
 ```html
 ...
 <script type="text/javascript" src="js/jquery.js"></script>
-<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
 ...
 ```
 
@@ -269,7 +269,7 @@ Show a date slider to increment through a date in your Fusion Table. Take a look
 Add the jquery-ui stylesheet tag to your `<head>` section
 
 ```html
-<link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css"/>
+<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/themes/smoothness/jquery-ui.min.css"/>
 ```
 
 Add the jquery-ui and [moment.js](http://momentjs.com/) ([download here](https://raw.github.com/timrwood/moment/2.0.0/min/moment.min.js)) script tags below the `jquery.js` definition tag
@@ -277,7 +277,7 @@ Add the jquery-ui and [moment.js](http://momentjs.com/) ([download here](https:/
 ```html
 ...
 <script type="text/javascript" src="js/jquery.js"></script>
-<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
 <script src="js/moment.min.js"></script>
 ...
 ```
