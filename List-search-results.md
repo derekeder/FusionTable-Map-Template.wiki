@@ -59,3 +59,17 @@ displayList: function(json) {
   results.fadeIn();
 },
 </pre>
+
+#### Data row hyperlinks open in a new tab
+
+If your data row contains a hyperlink and you require the link to open in a new tab append this additional code.
+
+<pre>
+&lt;a href=\&quot;&quot; + data[row][1] + &quot;\&quot; + onclick='return !window.open(this.href);' &lt;/a&gt;
+</pre>
+
+If you do not want the link to open in a new tab and require it to open in the same window please omit
+
+<pre>
+ + onclick='return !window.open(this.href);'
+</pre>
