@@ -272,7 +272,7 @@ Add the jquery-ui stylesheet tag to your `<head>` section
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/themes/smoothness/jquery-ui.min.css"/>
 ```
 
-Add the jquery-ui and [moment.js](http://momentjs.com/) ([download here](https://raw.github.com/timrwood/moment/2.0.0/min/moment.min.js)) script tags below the `jquery.js` definition tag
+Add the jquery-ui and [moment.js](http://momentjs.com/) ([download here](http://momentjs.com/downloads/moment.min.js)) script tags below the `jquery.js` definition tag
 
 ```html
 ...
