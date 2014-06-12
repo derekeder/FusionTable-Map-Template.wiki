@@ -24,7 +24,7 @@ Add these functions below the __displaySearchCount__ function. Note that you wil
 <pre>
 getList: function(whereClause) {
   var selectColumns = &quot;name, address, hours, recyclables &quot;;
-  MapsLib.query(selectColumns, whereClause, &quot;MapsLib.displayList&quot;);
+  MapsLib.query(selectColumns, whereClause, &quot;&quot;, &quot;&quot;, &quot;MapsLib.displayList&quot;);
 },
 
 displayList: function(json) {
