@@ -52,7 +52,7 @@ displayList: function(json) {
             &lt;br /&gt;\
             &quot; + data[row][3] + &quot;\
           &lt;/div&gt;\
-        &lt;/div&gt;&quot;
+        &lt;/div&gt;&quot;;
       results.append(template);
     }
   }
