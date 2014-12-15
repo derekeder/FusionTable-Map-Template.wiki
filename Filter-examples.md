@@ -315,14 +315,17 @@ Follow the existing pattern for other functions, and be careful to append a comm
     $('#date-range').slider({
       range: true,
       step: step,
-      values: [ Math.floor((startDate.valueOf() - minDate.valueOf()) / interval), Math.floor((maxDate.valueOf() - minDate.valueOf()) / interval) ],
-        max: Math.floor((maxDate.valueOf() - minDate.valueOf()) / interval),
-        slide: function(event, ui) {
-            $('#startDate').html(minDate.clone().add(stepType, ui.values[0]).format('L'));
-            $('#endDate').html(minDate.clone().add(stepType, ui.values[1]).format('L'));
-        },
-        stop: function(event, ui) {
-          MapsLib.doSearch();
+      values: [ 
+          Math.floor((startDate.valueOf() - minDate.valueOf()) / interval), 
+          Math.floor((endDate.valueOf() - minDate.valueOf()) / interval) 
+      ],
+      max: Math.floor((maxDate.valueOf() - minDate.valueOf()) / interval),
+      slide: function(event, ui) {
+          $('#startDate').html(minDate.clone().add(stepType, ui.values[0]).format('L'));
+          $('#endDate').html(minDate.clone().add(stepType, ui.values[1]).format('L'));
+      },
+      stop: function(event, ui) {
+         MapsLib.doSearch();
         }
     });
   },
