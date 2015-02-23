@@ -129,7 +129,7 @@ if ( $("#rbType2").is(':checked')) whereClause += " AND " + type_column + "=2";
 if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
 ```
 
-To set default values for your radio buttons, add something like the following to the __initialize__ function.
+To set default values for your radio buttons, add something like the following to the bottom of the `MapsLib` class definition.
 
 ```javascript
 $("#rbType1").props("checked", "checked");
@@ -189,7 +189,7 @@ if (text_search != '')
   whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
 ```
 
-To set default values for your text boxes, add something like the following to the __initialize__ function.
+To set default values for your text boxes, add something like the following to the custom initializers section of the `MapsLib` class
 
 ```javascript
 $("#text_search").val("");
@@ -235,7 +235,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit js/maps_lib.js
-Add this block of code to the __initialize__ function
+Add this block of code to the custom initializers section of the `MapsLib` class
 
 ```javascript
 $("#age-slider").slider({
@@ -349,7 +349,7 @@ Follow the existing pattern for other functions, and be careful to append a comm
   }
 ```
 
-Add/modify these lines to your __initialize()__ function
+Add these lines to the custom initializers section of the `MapsLib` class
 
 ```javascript
     //ranges for our slider
