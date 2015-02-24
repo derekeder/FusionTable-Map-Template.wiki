@@ -3,19 +3,27 @@ These are common filters that can be added to your map. If you'd like to add a n
 ### Where to place the code
 In `/js/maps_lib.js` there are 3 comment blocks intended for placing customized code
 
-Custom initializers - 
+#### Custom initializers - used for setting up sliders and checkboxes on the HTML page
 ```html
 //-----custom initializers-------
+custom code here
+...
 //-----end of custom initializers-------
 ```
 
+#### Custom functions - used for defining more complicated code like sliders.
 ```html
 //-----custom functions-------
+custom code here
+...
 //-----end of custom functions-------
 ```
 
+#### Custom filters - used for modifying the queries we send to the Fusion Tables API
 ```html
 //-----custom filters-------
+custom code here
+...
 //-------end of custom filters--------
 ```
 
