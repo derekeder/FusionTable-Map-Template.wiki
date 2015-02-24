@@ -88,7 +88,7 @@ The colored boxes next to each label are controlled by the css class assigned to
 * filter-red
 
 Add the following block of HTML to the left sidebar. Make sure to customize your titles, labels and colors.
-```
+```html
 <h4>
   Recycling services
 </h4>
