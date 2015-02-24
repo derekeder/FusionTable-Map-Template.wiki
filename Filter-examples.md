@@ -1,5 +1,24 @@
 These are common filters that can be added to your map. If you'd like to add a new one, contact derek.eder+git@gmail.com
 
+### Where to place the code
+In `/js/maps_lib.js` there are 3 comment blocks intended for placing customized code
+
+Custom initializers - 
+```html
+//-----custom initializers-------
+//-----end of custom initializers-------
+```
+
+```html
+//-----custom functions-------
+//-----end of custom functions-------
+```
+
+```html
+//-----custom filters-------
+//-------end of custom filters--------
+```
+
 * [Checkboxes](#wiki-checkboxes)
 * [Radio buttons](#wiki-radiobuttons)
 * [Drop down lists](#wiki-drop-down-lists)
@@ -49,11 +68,11 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit js/maps_lib.js
-Add this block of code to the __doSearch__ function (line 90). Make sure to update the column name appropriately. 
+Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. 
 
 The best way to filter results by a type is to create a 'type' column and assign each row a number (strings work as well, but numbers are faster). Then we can use the 'IN' operator and return all that are selected. Until Fusion Tables [supports the 'OR' operator](https://code.google.com/p/fusion-tables/issues/detail?id=49&colspec=ID%20Type%20Status%20Summary%20Stars%20Component), this is the only way to do additive filters.
 
-#### Filtering with numeric values
+##### Filtering with numeric values
 NOTE: if your column name has spaces in it, make sure to surround it with single quotes as shown.
 ```javascript
 var type_column = "'type'";
@@ -64,7 +83,7 @@ if ( $("#cbType3").is(':checked')) searchType += "3,";
 whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
 ```
 
-#### Filtering with string values
+##### Filtering with string values
 Here's an alternative for filtering string values in your Fusion Table instead of numbers:
 ```javascript
 var type_column = "'type'";
@@ -118,7 +137,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit js/maps_lib.js
-Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. 
 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 ```javascript
@@ -129,7 +148,7 @@ if ( $("#rbType2").is(':checked')) whereClause += " AND " + type_column + "=2";
 if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
 ```
 
-To set default values for your radio buttons, add something like the following to the bottom of the `MapsLib` class definition.
+To set default values for your radio buttons, add something like the following to the `custom initializers` section.
 
 ```javascript
 $("#rbType1").props("checked", "checked");
@@ -159,7 +178,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit js/maps_lib.js
-Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. 
 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 ```javascript
@@ -181,7 +200,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit js/maps_lib.js
-Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. 
 
 ```javascript
 var text_search = $("#text_search").val().replace("'", "\\'");
@@ -189,7 +208,7 @@ if (text_search != '')
   whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
 ```
 
-To set default values for your text boxes, add something like the following to the custom initializers section of the `MapsLib` class
+To set default values for your text boxes, add something like the following to the `custom initializers` section
 
 ```javascript
 $("#text_search").val("");
@@ -235,7 +254,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 ```
 
 #### Edit js/maps_lib.js
-Add this block of code to the custom initializers section of the `MapsLib` class
+Add this block of code to the `custom initializers` section
 
 ```javascript
 $("#age-slider").slider({
@@ -250,12 +269,12 @@ $("#age-slider").slider({
         $("#age-selected-end").html(ui.values[1]);
     },
     stop: function(event, ui) {
-      MapsLib.doSearch();
+      self.doSearch();
     }
 });
 ```
 
-Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. 
 
 ```javascript
 whereClause += " AND 'age' >= '" + $("#age-selected-start").html() + "'";
@@ -301,11 +320,12 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 #### Edit js/maps_lib.js
 Add these two date slider functions to maps_lib.js. To help with handling different date intervals, I created a helper function. It supports years, quarters, months, weeks, days, and hours.
 
-Follow the existing pattern for other functions, and be careful to append a comma to the end of the function, unless it's the last one.
+Add this function to the `custom functions` section.
 
 ```javascript
-    initializeDateSlider: function(minDate, maxDate, startDate, endDate, stepType, step) {
-    var interval = MapsLib.sliderInterval(stepType);
+    MapsLib.prototype.initializeDateSlider = function(minDate, maxDate, startDate, endDate, stepType, step) {
+    var self = this;
+    var interval = self.sliderInterval(stepType);
 
     $('#minDate').html(minDate.format('MMM YYYY'));
     $('#maxDate').html(maxDate.format('MMM YYYY'));
@@ -326,12 +346,12 @@ Follow the existing pattern for other functions, and be careful to append a comm
           $('#endDate').html(minDate.clone().add(stepType, ui.values[1]).format('L'));
       },
       stop: function(event, ui) {
-         MapsLib.doSearch();
+         self.doSearch();
         }
     });
-  },
+  }
 
-  sliderInterval: function(interval) {
+  MapsLib.prototype.sliderInterval = function(interval) {
     if (interval == "years")
       return 365 * 24 * 3600 * 1000;
     if (interval == "quarters")
@@ -349,7 +369,7 @@ Follow the existing pattern for other functions, and be careful to append a comm
   }
 ```
 
-Add these lines to the custom initializers section of the `MapsLib` class
+Add these lines to the `custom initializers` section
 
 ```javascript
     //ranges for our slider
@@ -360,10 +380,10 @@ Add these lines to the custom initializers section of the `MapsLib` class
     var startDate = moment().subtract('months', 3); //past 3 months
     var endDate = moment(); //now
 
-    MapsLib.initializeDateSlider(minDate, maxDate, startDate, endDate, "days", 7);
+    self.initializeDateSlider(minDate, maxDate, startDate, endDate, "days", 7);
 ```
 
-Add this block of code to the __doSearch__ function (line 74). Make sure to update the column name appropriately. 
+Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. In this example I'm using `Date`. 
 
 ```javascript
 whereClause += " AND 'Date' >= '" + $('#startDate').html() + "'";
