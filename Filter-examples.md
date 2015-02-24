@@ -1,12 +1,12 @@
 These are common filters that can be added to your map. If you'd like to add a new one, contact derek.eder+git@gmail.com
 
 * [Where to place the code](#where-to-place-the-code)
-* [Checkboxes](#wiki-checkboxes)
-* [Radio buttons](#wiki-radiobuttons)
-* [Drop down lists](#wiki-drop-down-lists)
-* [Text searches](#wiki-textsearches)
-* [Sliders](#wiki-sliders)
-* [Date sliders](#wiki-date-sliders)
+* [Checkboxes](#checkboxes)
+* [Radio buttons](#radio-buttons)
+* [Drop down lists](#drop-down-lists)
+* [Text searches](#text-searches)
+* [Sliders](#sliders)
+* [Date sliders](#date-sliders)
 
 ### Where to place the code
 In `/js/maps_lib.js` there are 3 comment blocks intended for placing customized code
