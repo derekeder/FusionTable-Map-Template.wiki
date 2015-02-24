@@ -1,9 +1,17 @@
 These are common filters that can be added to your map. If you'd like to add a new one, contact derek.eder+git@gmail.com
 
+* [Where to place the code](#wiki-code)
+* [Checkboxes](#wiki-checkboxes)
+* [Radio buttons](#wiki-radiobuttons)
+* [Drop down lists](#wiki-drop-down-lists)
+* [Text searches](#wiki-textsearches)
+* [Sliders](#wiki-sliders)
+* [Date sliders](#wiki-date-sliders)
+
 ### Where to place the code
 In `/js/maps_lib.js` there are 3 comment blocks intended for placing customized code
 
-#### Custom initializers
+#### <a id='code'></a>Custom initializers
 Used for setting up sliders and checkboxes on the HTML page
 ```html
 //-----custom initializers-------
@@ -32,13 +40,6 @@ Used for modifying the queries we send to the Fusion Tables API
 
 //-------end of custom filters--------
 ```
-
-* [Checkboxes](#wiki-checkboxes)
-* [Radio buttons](#wiki-radiobuttons)
-* [Drop down lists](#wiki-drop-down-lists)
-* [Text searches](#wiki-textsearches)
-* [Sliders](#wiki-sliders)
-* [Date sliders](#wiki-date-sliders)
 
 ## <a id='checkboxes'></a>Checkboxes
 Show a list of checkboxes that filter results based on a single column. Useful if you want to display multiple types at the same time.
