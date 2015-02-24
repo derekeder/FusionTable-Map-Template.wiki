@@ -8,10 +8,10 @@ These are common filters that can be added to your map. If you'd like to add a n
 * [Sliders](#wiki-sliders)
 * [Date sliders](#wiki-date-sliders)
 
-### Where to place the code
+### <a id='code'></a>Where to place the code
 In `/js/maps_lib.js` there are 3 comment blocks intended for placing customized code
 
-#### <a id='code'></a>Custom initializers
+#### Custom initializers
 Used for setting up sliders and checkboxes on the HTML page
 ```html
 //-----custom initializers-------
