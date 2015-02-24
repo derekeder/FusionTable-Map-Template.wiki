@@ -7,8 +7,9 @@ In `/js/maps_lib.js` there are 3 comment blocks intended for placing customized 
 Used for setting up sliders and checkboxes on the HTML page
 ```html
 //-----custom initializers-------
-custom code here
-...
+
+[custom code goes here]
+
 //-----end of custom initializers-------
 ```
 
@@ -16,8 +17,9 @@ custom code here
 Used for defining more complicated code like sliders.
 ```html
 //-----custom functions-------
-custom code here
-...
+
+[custom code goes here]
+
 //-----end of custom functions-------
 ```
 
@@ -25,8 +27,9 @@ custom code here
 Used for modifying the queries we send to the Fusion Tables API
 ```html
 //-----custom filters-------
-custom code here
-...
+
+[custom code goes here]
+
 //-------end of custom filters--------
 ```
 
