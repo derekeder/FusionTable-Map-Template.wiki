@@ -95,7 +95,7 @@ var searchType = type_column + " IN (-1,";
 if ( $("#cbType1").is(':checked')) searchType += "1,";
 if ( $("#cbType2").is(':checked')) searchType += "2,";
 if ( $("#cbType3").is(':checked')) searchType += "3,";
-whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
+self.whereClause += " AND " + searchType.slice(0, searchType.length - 1) + ")";
 ```
 
 ##### Filtering with string values
@@ -107,7 +107,7 @@ if ( $("#cbType1").is(':checked')) tempWhereClause.push("Healthcare");
 if ( $("#cbType2").is(':checked')) tempWhereClause.push("Property");
 if ( $("#cbType3").is(':checked')) tempWhereClause.push("Public");
 if ( $("#cbType4").is(':checked')) tempWhereClause.push("Other");
-whereClause += " AND " + type_column + " IN ('" + tempWhereClause.join("','") + "')";
+self.whereClause += " AND " + type_column + " IN ('" + tempWhereClause.join("','") + "')";
 ```
 
 ## <a id='radiobuttons'></a>Radio buttons
@@ -158,9 +158,9 @@ NOTE: If your column name has spaces in it, make sure to surround it with single
 ```javascript
 var type_column = "'type'";
 
-if ( $("#rbType1").is(':checked')) whereClause += " AND " + type_column + "=1";
-if ( $("#rbType2").is(':checked')) whereClause += " AND " + type_column + "=2";
-if ( $("#rbType3").is(':checked')) whereClause += " AND " + type_column + "=3";
+if ( $("#rbType1").is(':checked')) self.whereClause += " AND " + type_column + "=1";
+if ( $("#rbType2").is(':checked')) self.whereClause += " AND " + type_column + "=2";
+if ( $("#rbType3").is(':checked')) self.whereClause += " AND " + type_column + "=3";
 ```
 
 To set default values for your radio buttons, add something like the following to the `custom initializers` section.
@@ -198,7 +198,7 @@ Add this block of code to the `custom filters` section. Make sure to update the 
 NOTE: If your column name has spaces in it, make sure to surround it with single quotes as shown.
 ```javascript
 if ( $("#select_type").val() != "")
-      whereClause += " AND 'type' = '" + $("#select_type").val() + "'";
+      self.whereClause += " AND 'type' = '" + $("#select_type").val() + "'";
 ```
 
 ## <a id='textsearches'></a>Text searches
@@ -220,7 +220,7 @@ Add this block of code to the `custom filters` section. Make sure to update the 
 ```javascript
 var text_search = $("#text_search").val().replace("'", "\\'");
 if (text_search != '')
-  whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
+  self.whereClause += " AND 'name' contains ignoring case '" + text_search + "'";
 ```
 
 To set default values for your text boxes, add something like the following to the `custom initializers` section
@@ -292,8 +292,8 @@ $("#age-slider").slider({
 Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. 
 
 ```javascript
-whereClause += " AND 'age' >= '" + $("#age-selected-start").html() + "'";
-whereClause += " AND 'age' <= '" + $("#age-selected-end").html() + "'";
+self.whereClause += " AND 'age' >= '" + $("#age-selected-start").html() + "'";
+self.whereClause += " AND 'age' <= '" + $("#age-selected-end").html() + "'";
 ```
 
 ## <a id='date-sliders'></a>Date sliders
@@ -401,6 +401,6 @@ Add these lines to the `custom initializers` section
 Add this block of code to the `custom filters` section. Make sure to update the column name appropriately. In this example I'm using `Date`. 
 
 ```javascript
-whereClause += " AND 'Date' >= '" + $('#startDate').html() + "'";
-whereClause += " AND 'Date' <= '" + $('#endDate').html() + "'";
+self.whereClause += " AND 'Date' >= '" + $('#startDate').html() + "'";
+self.whereClause += " AND 'Date' <= '" + $('#endDate').html() + "'";
 ```
