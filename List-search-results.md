@@ -1,6 +1,6 @@
 The following describes how to show a list of results next to your map. Quite a few people have asked for this, so I figured I'd show a simple way to do it. 
 
-Please note, though, that there are some display issues and limits with this. You won't be able to show more than 500 results at a time, and you will want to style your list to either have scroll bars, or replace your map entirely.
+Please note, though, that there are some display issues and limits with this. You won't be able to show more than **500 results at a time**, and you will want to style your list to either have scroll bars, or replace your map entirely.
 
 For a more advanced example, see the [Connect Chicago Locator](http://locations.weconnectchicago.org) and it's [source code](https://github.com/smartchicago/connect-chicago-locator).
 
@@ -17,26 +17,27 @@ Add this to your left sidebar area.
 
 Add this line to the end of the __submitSearch__ function.
 ```javascript
-MapsLib.getList(whereClause);
+self.getList(whereClause);
 ```
 
 Add these functions below the __displaySearchCount__ function. Note that you will need to explicitly set __selectColumns__ to the columns you want to display in your list. If you want to display more or less than 4 (the number in this example), you will need to add or remove rows in the template in the __displayList__ function.
 
 ```javascript
-  getList: function(whereClause) {
+  MapsLib.prototype.getList = function(whereClause) {
+    var self = this;
     var selectColumns = 'name, address, hours, recyclables ';
 
-    MapsLib.query({ 
+    self.query({ 
       select: selectColumns, 
       where: whereClause 
     }, function(response) { 
-      MapsLib.displayList(response);
+      self.displayList(response);
     });
   },
 
-  displayList: function(json) {
-    MapsLib.handleError(json);
-    console.log(json)
+  MapsLib.prototype.displayList = function(json) {
+    var self = this;
+
     var data = json['rows'];
     var template = '';
 
