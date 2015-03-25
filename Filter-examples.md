@@ -211,7 +211,7 @@ Add the following block of HTML to the left sidebar. Make sure to customize your
 <h4>
   Recyclables
 </h4>
-<input class='input-block-level' id='text_search' placeholder="Enter a recycling location" type='text' />
+<input class='form-control' id='text_search' placeholder="Enter a recycling location" type='text' />
 ```
 
 #### Edit js/maps_lib.js
